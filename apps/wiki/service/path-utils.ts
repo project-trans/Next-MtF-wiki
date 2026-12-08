@@ -8,6 +8,13 @@ import {
 import { cache } from '@/lib/cache';
 import { simpleGit } from 'simple-git';
 
+/** GitHub Pages 项目站点部署在 /<repo> 子路径下，站内绝对资源路径需带此前缀。 */
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
+function withBasePath(url: string): string {
+  return basePath && url.startsWith('/') ? `${basePath}${url}` : url;
+}
+
 export function getLocalImagePath(
   language: string | null,
   realCurrentSlug: string | undefined | null,
@@ -35,7 +42,7 @@ export function transformFilesLink(
   if (link.startsWith('/')) {
     const filePath = `/hugo-static${link}`;
     if (fs.existsSync(path.join(contentDir, filePath))) {
-      return filePath;
+      return withBasePath(filePath);
     }
   }
   if (currentRealSlug && language) {
@@ -54,7 +61,7 @@ export function transformFilesLink(
       const realHugoFilesPath = path.join(contentDir, hugoFilesPath);
       // console.log('realHugoFilesPath: ', realHugoFilesPath);
       if (fs.existsSync(realHugoFilesPath)) {
-        return hugoFilesPath.replaceAll('\\', '/');
+        return withBasePath(hugoFilesPath.replaceAll('\\', '/'));
       }
       return null;
     }

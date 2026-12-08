@@ -9,6 +9,7 @@ import SearchBox from '@/components/searchbox/SearchBox';
 import { getLanguageName, t } from '@/lib/i18n/client';
 import { sT, sTryT } from '@/lib/i18n/server';
 import { getNavigationItems } from '@/lib/site-config';
+import { staticPath } from '@/lib/static-path';
 import { getAvailableLanguages } from '@/service/directory-service';
 import { ChevronDown } from 'lucide-react';
 import Image from 'next/image';
@@ -46,7 +47,7 @@ export default async function LanguageLayout({
           <div className="flex items-center space-x-8">
             <Link href={`/${language}`} className="flex items-center group">
               <Image
-                src="/hugo-static/new/mtf-wiki-long.svg"
+                src={staticPath('/hugo-static/new/mtf-wiki-long.svg')}
                 alt="Logo"
                 width={140}
                 height={35}
@@ -147,7 +148,7 @@ export default async function LanguageLayout({
         <div className="container footer sm:footer-horizontal px-10 pt-10 pb-2">
           <aside>
             <Image
-              src="/hugo-static/new/mtf-wiki-long.svg"
+              src={staticPath('/hugo-static/new/mtf-wiki-long.svg')}
               alt="MtF Wiki Logo"
               width={120}
               height={30}
@@ -250,7 +251,7 @@ export default async function LanguageLayout({
                 className="link link-hover ml-1"
               >
                 <Image
-                  src="/hugo-static/new/project-trans-inline.svg"
+                  src={staticPath('/hugo-static/new/project-trans-inline.svg')}
                   alt="Project Trans"
                   width={80}
                   height={15}

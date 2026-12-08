@@ -1,3 +1,5 @@
+import { staticPath } from '@/lib/static-path';
+
 export default function BaiduHrt() {
   return (
     <div className="text-xs border-collapse rounded-xl border-0 mx-4 py-3 px-4 w-auto shadow-md">
@@ -57,14 +59,14 @@ export default function BaiduHrt() {
               className="w-3.5 h-3.5 bg-center bg-cover mr-1 relative"
               style={{
                 backgroundImage:
-                  'url("/hugo-static/images/meme/baidu-hrt.png")',
+                  `url("${staticPath('/hugo-static/images/meme/baidu-hrt.png')}")`,
               }}
             >
               <div
                 className="hidden group-hover:block w-23 h-23 rounded-md bg-white absolute top-full left-1/2 transform -translate-x-1/2 mt-2 z-10 shadow-md bg-center bg-no-repeat"
                 style={{
                   backgroundImage:
-                    'url("/hugo-static/images/meme/baidu-hrt.png")',
+                    `url("${staticPath('/hugo-static/images/meme/baidu-hrt.png')}")`,
                   backgroundSize: '80px',
                 }}
               />
