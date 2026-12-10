@@ -1,10 +1,11 @@
 import { LocalImage } from '@/components/LocalImage';
+import { staticPath } from '@/lib/static-path';
 
 export default function Hybl() {
   return (
     <>
       <LocalImage
-        src="/hugo-static/images/meme/hybl.jpg"
+        src={staticPath('/hugo-static/images/meme/hybl.jpg')}
         className="!inline h-24 align-middle"
         aria-hidden="true"
         alt=""

@@ -1,3 +1,4 @@
+import { staticPath } from '@/lib/static-path';
 import type { ShortCodeCompProps } from './types';
 
 /**
@@ -12,7 +13,7 @@ export default function ProjectTrans({ attrs, children }: ShortCodeCompProps) {
       rel="noopener noreferrer"
     >
       <img
-        src="/hugo-static/new/project-trans-inline.svg"
+        src={staticPath('/hugo-static/new/project-trans-inline.svg')}
         style={{
           height: '0.75em',
           display: 'inline',

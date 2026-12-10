@@ -1,10 +1,11 @@
 import { LocalImage } from '@/components/LocalImage';
+import { staticPath } from '@/lib/static-path';
 
 export default function OnimaiZh() {
   return (
     <div>
       <LocalImage
-        src="/hugo-static/images/meme/onimai.png"
+        src={staticPath('/hugo-static/images/meme/onimai.png')}
         className="h-24 align-middle"
         alt="onimai meme"
       />

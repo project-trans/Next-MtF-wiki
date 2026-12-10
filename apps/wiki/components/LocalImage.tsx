@@ -25,8 +25,13 @@ async function getImageDimensions(
     }
 
     if (imagePath.startsWith('/')) {
-      // 绝对路径
-      fullPath = path.join(process.cwd(), 'public', imagePath);
+      // 绝对路径；剥离 GitHub Pages 项目站点的 basePath 前缀后再定位本地文件
+      const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+      const localPath =
+        basePath && imagePath.startsWith(`${basePath}/`)
+          ? imagePath.slice(basePath.length)
+          : imagePath;
+      fullPath = path.join(process.cwd(), 'public', localPath);
     } else {
       // 相对路径，无法处理
       return null;

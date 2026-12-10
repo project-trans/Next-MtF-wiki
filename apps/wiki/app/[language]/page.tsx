@@ -1,5 +1,6 @@
 import { Link } from '@/components/progress';
 import { sT } from '@/lib/i18n/server';
+import { staticPath } from '@/lib/static-path';
 import { getAvailableLanguages } from '@/service/directory-service';
 
 // 首页组件
@@ -15,7 +16,7 @@ export default async function HomePage({
       <div className="hero-content flex-col lg:flex-row">
         <img
           alt="logo"
-          src="/hugo-static/new/mtf-wiki-square.svg"
+          src={staticPath('/hugo-static/new/mtf-wiki-square.svg')}
           className="max-w-sm"
         />
         <div>
